@@ -77,9 +77,9 @@ export const HeaderAdamBridge: React.FC<HeaderAdamBridgeProps> = ({
   const dayNumber = (activeHourIndex / 24).toFixed(1);
 
   return (
-    <div className="border-b border-[#D8E2F0] bg-white">
+    <div className="border-b border-[#DCE5F2] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
       {/* Strict 3-Zone Top Bar Contract */}
-      <header className="max-w-[1440px] mx-auto px-4 lg:px-6 h-14 flex items-center justify-between gap-8 border-b border-[#E2E8F0]">
+      <header className="max-w-[1440px] mx-auto px-4 lg:px-6 h-14 flex items-center justify-between gap-8 border-b border-[#E8EEF6]">
         {/* Zone 1: Single-line Wordmark */}
         <a
           href="#top"
@@ -91,29 +91,29 @@ export const HeaderAdamBridge: React.FC<HeaderAdamBridgeProps> = ({
         {/* Zone 2: 4 Single-line Navigation Links */}
         <nav
           aria-label="Workspace sections"
-          className="hidden md:flex items-center gap-6 text-sm font-medium text-[#475569]"
+          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#475569]"
         >
           <a
             href="#terrain-horizon"
-            className="hover:text-[#0F172A] transition-colors whitespace-nowrap shrink-0"
+            className="hover:text-[#0F172A] hover:underline underline-offset-4 decoration-[#0284C7] transition-colors whitespace-nowrap shrink-0"
           >
             Terrain & Horizon
           </a>
           <a
             href="#dispersion-slip"
-            className="hover:text-[#0F172A] transition-colors whitespace-nowrap shrink-0"
+            className="hover:text-[#0F172A] hover:underline underline-offset-4 decoration-[#0284C7] transition-colors whitespace-nowrap shrink-0"
           >
             Dispersion & Slip
           </a>
           <a
             href="#pareto-ranking"
-            className="hover:text-[#0F172A] transition-colors whitespace-nowrap shrink-0"
+            className="hover:text-[#0F172A] hover:underline underline-offset-4 decoration-[#0284C7] transition-colors whitespace-nowrap shrink-0"
           >
             Pareto Solver
           </a>
           <a
             href="#provenance"
-            className="hover:text-[#0F172A] transition-colors whitespace-nowrap shrink-0"
+            className="hover:text-[#0F172A] hover:underline underline-offset-4 decoration-[#0284C7] transition-colors whitespace-nowrap shrink-0"
           >
             Methodology
           </a>
@@ -124,7 +124,7 @@ export const HeaderAdamBridge: React.FC<HeaderAdamBridgeProps> = ({
           <button
             type="button"
             onClick={isReplayActive ? onResetNominal : onToggleIm2Replay}
-            className={`px-4 py-2 text-xs font-semibold rounded border transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] ${
+            className={`px-4 py-2 text-xs font-semibold rounded-lg border shadow-2xs transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] ${
               isReplayActive
                 ? 'bg-[#EBF3FF] border-[#93C5FD] text-[#1D4ED8] hover:bg-[#DBEAFE]'
                 : 'bg-[#FFF1F2] border-[#FDA4AF] text-[#BE123C] hover:bg-[#FFE4E6]'
@@ -136,7 +136,7 @@ export const HeaderAdamBridge: React.FC<HeaderAdamBridgeProps> = ({
       </header>
 
       {/* Creation of Adam Telemetry Bridge + Command Bar */}
-      <div className="max-w-[1440px] mx-auto px-4 lg:px-6 py-3 flex flex-col gap-3">
+      <div className="max-w-[1440px] mx-auto px-4 lg:px-6 py-3.5 flex flex-col gap-3.5">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
           {/* Left: Site & Persona Controls */}
           <div className="lg:col-span-4 flex flex-wrap items-center gap-3">
@@ -151,7 +151,7 @@ export const HeaderAdamBridge: React.FC<HeaderAdamBridgeProps> = ({
                 id="site-selector"
                 value={site.siteId}
                 onChange={(e) => onSiteChange(e.target.value)}
-                className="w-full h-9 px-3 bg-[#F8FAFC] border border-[#CBD5E1] rounded text-xs font-medium text-[#0F172A] focus:border-[#0284C7] focus:outline-none"
+                className="w-full h-9 px-3 bg-[#F8FAFC] border border-[#CBD5E1] hover:border-[#94A3B8] rounded-lg text-xs font-medium text-[#0F172A] focus:border-[#0284C7] focus:outline-none transition-colors"
               >
                 {LUNAR_SITES.map((s) => (
                   <option key={s.metadata.siteId} value={s.metadata.siteId}>
@@ -168,7 +168,7 @@ export const HeaderAdamBridge: React.FC<HeaderAdamBridgeProps> = ({
               <div
                 role="group"
                 aria-label="Persona mode"
-                className="inline-flex p-0.5 bg-[#F1F5F9] border border-[#CBD5E1] rounded"
+                className="inline-flex p-0.5 bg-[#F1F5F9] border border-[#CBD5E1] rounded-lg"
               >
                 <button
                   type="button"
@@ -199,7 +199,7 @@ export const HeaderAdamBridge: React.FC<HeaderAdamBridgeProps> = ({
           </div>
 
           {/* Center: Creation of Adam Wireframe Bridge SVG */}
-          <div className="lg:col-span-4 flex flex-col items-center justify-center px-2 py-1 bg-[#F8FAFC] border border-[#D8E2F0] rounded">
+          <div className="lg:col-span-4 flex flex-col items-center justify-center px-3 py-1.5 bg-[#F8FAFC] border border-[#DCE5F2] rounded-xl">
             <svg
               viewBox="0 0 420 56"
               className="w-full max-w-[380px] h-12"
@@ -309,7 +309,7 @@ export const HeaderAdamBridge: React.FC<HeaderAdamBridgeProps> = ({
                 type="button"
                 onClick={onTogglePlay}
                 aria-label={isPlaying ? 'Pause simulation timeline' : 'Play simulation timeline'}
-                className="h-9 px-3 flex items-center gap-1.5 bg-[#F8FAFC] border border-[#CBD5E1] hover:border-[#0284C7] rounded text-xs font-medium text-[#0F172A] transition-colors shrink-0"
+                className="h-9 px-3 flex items-center gap-1.5 bg-[#F8FAFC] border border-[#CBD5E1] hover:border-[#0284C7] rounded-lg text-xs font-medium text-[#0F172A] transition-colors shrink-0"
               >
                 {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                 <span>{isPlaying ? 'Pause' : 'Scrub'}</span>
@@ -328,7 +328,7 @@ export const HeaderAdamBridge: React.FC<HeaderAdamBridgeProps> = ({
                 type="button"
                 onClick={() => onHourChange(0)}
                 aria-label="Reset timeline to touchdown"
-                className="h-9 px-2.5 flex items-center justify-center bg-[#F8FAFC] border border-[#CBD5E1] hover:border-[#0284C7] rounded text-xs text-[#475569] hover:text-[#0F172A] transition-colors shrink-0"
+                className="h-9 px-2.5 flex items-center justify-center bg-[#F8FAFC] border border-[#CBD5E1] hover:border-[#0284C7] rounded-lg text-xs text-[#475569] hover:text-[#0F172A] transition-colors shrink-0"
                 title="Reset to T+0h"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -342,7 +342,7 @@ export const HeaderAdamBridge: React.FC<HeaderAdamBridgeProps> = ({
           <div
             role="status"
             data-testid="mission-status-banner"
-            className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2 bg-[#FFF1F2] border border-[#FECDD3] rounded text-xs"
+            className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-[#FFF1F2] border border-[#FECDD3] rounded-lg text-xs"
           >
             <div className="flex items-center gap-2 font-semibold text-[#BE123C]">
               <ShieldAlert className="w-4 h-4 text-[#E11D48] shrink-0" />
@@ -365,7 +365,7 @@ export const HeaderAdamBridge: React.FC<HeaderAdamBridgeProps> = ({
           <div
             role="status"
             data-testid="mission-status-banner"
-            className={`flex flex-wrap items-center justify-between gap-3 px-3.5 py-2 rounded text-xs border ${
+            className={`flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-lg text-xs border ${
               summary.status === 'SAFE'
                 ? 'bg-[#F0FDF9] border-[#A7F3D0]'
                 : 'bg-[#FFFBEB] border-[#FDE68A]'

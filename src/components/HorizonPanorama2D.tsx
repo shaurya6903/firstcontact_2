@@ -64,8 +64,11 @@ export const HorizonPanorama2D: React.FC<HorizonPanorama2DProps> = ({
     const elToY = (el: number) =>
       padT + ((maxEl - el) / (maxEl - minEl)) * plotH;
 
-    // 1. Background
-    ctx.fillStyle = '#FFFFFF';
+    // 1. Background sky gradient
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
+    skyGrad.addColorStop(0, '#FFFFFF');
+    skyGrad.addColorStop(1, '#F8FAFC');
+    ctx.fillStyle = skyGrad;
     ctx.fillRect(0, 0, width, height);
 
     // 2. Elevation & Azimuth Gridlines (drawn early as background reference)
@@ -164,9 +167,12 @@ export const HorizonPanorama2D: React.FC<HorizonPanorama2DProps> = ({
     ctx.stroke();
 
     // 7. Adjusted Terrain Horizon Silhouette Polygon (depends on Mast Height + Cell Offset)
-    ctx.fillStyle = '#DCE6F2';
+    const terrainGrad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+    terrainGrad.addColorStop(0, '#CBD8E8');
+    terrainGrad.addColorStop(1, '#E8EFF7');
+    ctx.fillStyle = terrainGrad;
     ctx.strokeStyle = '#1E293B';
-    ctx.lineWidth = 1.6;
+    ctx.lineWidth = 1.75;
     ctx.beginPath();
     ctx.moveTo(azToX(0), padT + plotH);
     for (let az = 0; az < 360; az++) {
@@ -295,9 +301,9 @@ export const HorizonPanorama2D: React.FC<HorizonPanorama2DProps> = ({
   return (
     <section
       aria-label="360 Degree Horizon Mask and Earth Libration Panorama"
-      className="flex flex-col bg-white border border-[#D8E2F0] rounded overflow-hidden"
+      className="flex flex-col bg-white border border-[#DCE5F2] rounded-xl shadow-[0_1px_3px_rgba(15,23,42,0.04)] overflow-hidden"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[#E2E8F0]">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-[#E8EEF6]">
         <div>
           <h2 className="text-sm font-semibold text-[#0F172A]">
             360° Horizon Skyline & 27.3d Libration Loop
@@ -327,7 +333,7 @@ export const HorizonPanorama2D: React.FC<HorizonPanorama2DProps> = ({
 
         {/* Hover Azimuth Probe Readout */}
         {hoverAz !== null && (
-          <div className="pointer-events-none absolute top-3 right-3 px-3 py-1.5 bg-white/95 border border-[#CBD5E1] shadow-xs rounded text-[11px] font-mono tabular-nums text-[#0F172A]">
+          <div className="pointer-events-none absolute top-3 right-3 px-3 py-1.5 bg-white/95 border border-[#CBD5E1] shadow-sm rounded-lg text-[11px] font-mono tabular-nums text-[#0F172A]">
             Az {hoverAz}° · Horizon {adjustedHorizonDeg[hoverAz].toFixed(2)}° (H₀{' '}
             {site.horizonH0Deg[hoverAz].toFixed(2)}°)
           </div>
@@ -337,7 +343,7 @@ export const HorizonPanorama2D: React.FC<HorizonPanorama2DProps> = ({
         {persona === 'educator' && (
           <div
             data-testid="educator-refraction-callout"
-            className="pointer-events-none absolute bottom-9 left-12 right-4 px-3 py-2 bg-white/95 border border-[#0284C7]/40 shadow-xs rounded text-[11px] text-[#334155]"
+            className="pointer-events-none absolute bottom-9 left-12 right-4 px-3 py-2 bg-white/95 border border-[#0284C7]/40 shadow-sm rounded-lg text-[11px] text-[#334155]"
           >
             <strong className="text-[#0284C7]">Educator Insight:</strong> On Earth, atmosphere bends sunlight by{' '}
             <span className="font-mono font-semibold text-[#0F172A]">+0.57°</span> to create twilight. In the Moon&apos;s vacuum, ridge transitions are razor-sharp, while Earth bobs in a 27.3-day figure-eight libration loop near the polar horizon.
@@ -345,7 +351,7 @@ export const HorizonPanorama2D: React.FC<HorizonPanorama2DProps> = ({
         )}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2 border-t border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-mono tabular-nums text-[#475569]">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 border-t border-[#E8EEF6] bg-[#F8FAFC] text-[11px] font-mono tabular-nums text-[#475569]">
         <span>
           Earth Az/El{' '}
           <strong className="text-[#0284C7]">

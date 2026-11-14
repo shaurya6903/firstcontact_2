@@ -52,11 +52,11 @@ function createRegolithTextures(): {
 
   for (let i = 0; i < size * size; i++) {
     const n = rand();
-    const shade = Math.floor(156 + (n - 0.5) * 44);
+    const shade = Math.floor(114 + (n - 0.5) * 48);
     const idx = i * 4;
     aImg.data[idx] = shade - 4;
     aImg.data[idx + 1] = shade;
-    aImg.data[idx + 2] = Math.min(255, shade + 10);
+    aImg.data[idx + 2] = Math.min(255, shade + 12);
     aImg.data[idx + 3] = 255;
 
     const bump = Math.floor(128 + (n - 0.5) * 110);
@@ -338,8 +338,8 @@ export const ThreeTerrainViewer: React.FC<ThreeTerrainViewerProps> = ({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xeaf0f7);
-    scene.fog = new THREE.FogExp2(0xeaf0f7, 0.00105);
+    scene.background = new THREE.Color(0xe3ebf5);
+    scene.fog = new THREE.FogExp2(0xe3ebf5, 0.00095);
 
     // Mandatory RoomEnvironment for metallic lander PBR reflections
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
@@ -359,11 +359,11 @@ export const ThreeTerrainViewer: React.FC<ThreeTerrainViewerProps> = ({
     controls.maxDistance = 580;
     controls.target.set(0, 0, 0);
 
-    // Three-point polar lighting rig: warm grazing Sun + bright cool studio sky fill
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x94a3b8, 0.62);
+    // Three-point polar lighting rig: strong grazing Sun + crisp cool shadow fill
+    const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x475569, 0.46);
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight(0xfffbeb, 2.8);
+    const sunLight = new THREE.DirectionalLight(0xfffbeb, 3.35);
     sunLight.castShadow = !isSoftwareGl;
     sunLight.shadow.mapSize.set(2048, 2048);
     sunLight.shadow.normalBias = 0.04;
@@ -389,7 +389,7 @@ export const ThreeTerrainViewer: React.FC<ThreeTerrainViewerProps> = ({
     const skirtGeo = new THREE.PlaneGeometry(2400, 2400, 16, 16);
     skirtGeo.rotateX(-Math.PI / 2);
     const skirtMat = new THREE.MeshStandardMaterial({
-      color: 0xcbd5e1,
+      color: 0xaab9cc,
       roughness: 0.94,
       metalness: 0.02,
     });
@@ -410,8 +410,8 @@ export const ThreeTerrainViewer: React.FC<ThreeTerrainViewerProps> = ({
       color: 0xffffff,
       map: albedoMap,
       bumpMap,
-      bumpScale: 2.8,
-      roughness: 0.94,
+      bumpScale: 3.6,
+      roughness: 0.92,
       metalness: 0.04,
     });
     const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
@@ -834,10 +834,10 @@ export const ThreeTerrainViewer: React.FC<ThreeTerrainViewerProps> = ({
   return (
     <section
       aria-label="3D Lunar Terrain and Grazing Solar Shadow Viewport"
-      className="relative flex flex-col bg-white border border-[#D8E2F0] rounded overflow-hidden"
+      className="relative flex flex-col bg-white border border-[#DCE5F2] rounded-xl shadow-[0_1px_3px_rgba(15,23,42,0.04)] overflow-hidden"
     >
       {/* Top Panel Title Bar */}
-      <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#E2E8F0] bg-white">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-[#E8EEF6] bg-white">
         <div>
           <h2 className="text-sm font-semibold text-[#0F172A]">
             3D Lunar Terrain & Grazing Shadow Engine
@@ -850,7 +850,7 @@ export const ThreeTerrainViewer: React.FC<ThreeTerrainViewerProps> = ({
           type="button"
           onClick={() => sceneHandlesRef.current?.resetCamera()}
           aria-label="Reset 3D camera view"
-          className="h-8 px-2.5 flex items-center gap-1.5 text-xs font-medium text-[#334155] bg-[#F1F5F9] border border-[#CBD5E1] hover:border-[#0284C7] hover:text-[#0F172A] rounded transition-colors whitespace-nowrap shrink-0"
+          className="h-8 px-3 flex items-center gap-1.5 text-xs font-medium text-[#334155] bg-[#F8FAFC] border border-[#CBD5E1] hover:border-[#0284C7] hover:text-[#0F172A] rounded-lg transition-colors whitespace-nowrap shrink-0"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span>Reset View</span>
@@ -858,7 +858,7 @@ export const ThreeTerrainViewer: React.FC<ThreeTerrainViewerProps> = ({
       </div>
 
       {/* Isolated WebGL Mount Container */}
-      <div className="relative h-[340px] lg:h-[380px] w-full bg-[#EAF0F7]">
+      <div className="relative h-[340px] lg:h-[380px] w-full bg-[#E3EBF5]">
         {webglError ? (
           <div className="w-full h-full flex items-center justify-center p-6 text-center text-xs text-[#64748B]">
             {webglError}
@@ -873,7 +873,7 @@ export const ThreeTerrainViewer: React.FC<ThreeTerrainViewerProps> = ({
       </div>
 
       {/* Solid Footer HUD Bar (zero backdrop-blur over WebGL) */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2 border-t border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-mono tabular-nums">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 border-t border-[#E8EEF6] bg-[#F8FAFC] text-[11px] font-mono tabular-nums">
         <div className="flex items-center gap-3 text-[#475569]">
           <span>
             Elev <strong className="text-[#0F172A]">{selectedCell?.elevationM ?? site.metadata.elevationM} m</strong>

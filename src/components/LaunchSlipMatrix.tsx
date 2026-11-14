@@ -67,6 +67,8 @@ export const LaunchSlipMatrix: React.FC<LaunchSlipMatrixProps> = ({
     })
     .join(' ');
 
+  const socAreaPoints = `${padL.toFixed(1)},${(padT + innerH).toFixed(1)} ${socPoints} ${(padL + innerW).toFixed(1)},${(padT + innerH).toFixed(1)}`;
+
   const tempPoints = timeSeries
     .map((pt, i) => {
       const x = padL + (i / maxIdx) * innerW;
@@ -76,7 +78,11 @@ export const LaunchSlipMatrix: React.FC<LaunchSlipMatrixProps> = ({
     })
     .join(' ');
 
+  const activePt = timeSeries[activeHourIndex] ?? timeSeries[0];
   const cursorX = padL + (activeHourIndex / maxIdx) * innerW;
+  const activeSocY = padT + (1 - (activePt?.batterySocPct ?? 100) / 100) * innerH;
+  const activeTempNorm = Math.max(0, Math.min(1, ((activePt?.surfaceTempK ?? 290) - 20) / 380));
+  const activeTempY = padT + (1 - activeTempNorm) * innerH;
 
   const handleSvgClick = (e: React.MouseEvent<SVGSVGElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -88,11 +94,11 @@ export const LaunchSlipMatrix: React.FC<LaunchSlipMatrixProps> = ({
   return (
     <section
       aria-label="30-Day Launch Slip Solver and Battery Cryogenic Telemetry"
-      className="bg-white border border-[#D8E2F0] rounded p-4 flex flex-col gap-4"
+      className="bg-white border border-[#DCE5F2] rounded-xl shadow-[0_1px_3px_rgba(15,23,42,0.04)] p-5 flex flex-col justify-between gap-4"
     >
       {/* Part 1: 30-Day Inverse Launch-Slip Matrix */}
       <div>
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
             <h2 className="text-sm font-semibold text-[#0F172A]">
               Inverse 30-Day Launch-Slip Viability Matrix
@@ -117,16 +123,16 @@ export const LaunchSlipMatrix: React.FC<LaunchSlipMatrixProps> = ({
                 onClick={() => onSelectEpochSlip(day.slipDays)}
                 aria-pressed={isSelected}
                 aria-label={`Launch slip day +${day.slipDays}: ${day.viability}, sun ${day.pSunPct}%, max darkness ${day.longestDarknessHrs}h`}
-                className={`px-1.5 py-1.5 rounded border text-left transition-colors focus-visible:outline-2 focus-visible:outline-[#0284C7] ${
+                className={`px-2 py-1.5 rounded-lg border text-left transition-all focus-visible:outline-2 focus-visible:outline-[#0284C7] ${
                   style.bg
                 } ${
                   isSelected
-                    ? 'border-[#2563EB] ring-2 ring-[#2563EB]/70'
+                    ? 'border-[#2563EB] ring-2 ring-[#2563EB]/75 shadow-sm'
                     : style.border
                 }`}
               >
                 <div className="flex items-center justify-between text-[10px] font-mono tabular-nums">
-                  <span className="text-[#334155] font-medium">+{day.slipDays}d</span>
+                  <span className="text-[#334155] font-semibold">+{day.slipDays}d</span>
                   <span className={`font-semibold ${style.text}`}>{style.label}</span>
                 </div>
                 <div className="text-[10px] font-mono tabular-nums text-[#475569]">
@@ -139,8 +145,8 @@ export const LaunchSlipMatrix: React.FC<LaunchSlipMatrixProps> = ({
       </div>
 
       {/* Part 2: Dual-Axis Battery SoC & LRO Diviner Cryogenic Surface Temperature */}
-      <div className="pt-3 border-t border-[#E2E8F0]">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+      <div className="pt-4 border-t border-[#E8EEF6]">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <h3 className="text-xs font-semibold text-[#0F172A]">
             Battery State-of-Charge (%) & LRO Diviner Surface Temperature (K)
           </h3>
@@ -150,7 +156,7 @@ export const LaunchSlipMatrix: React.FC<LaunchSlipMatrixProps> = ({
           </div>
         </div>
 
-        <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded p-2">
+        <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-2.5">
           <svg
             viewBox={`0 0 ${chartW} ${chartH}`}
             onClick={handleSvgClick}
@@ -158,6 +164,13 @@ export const LaunchSlipMatrix: React.FC<LaunchSlipMatrixProps> = ({
             role="img"
             aria-label="Battery State of Charge and LRO Diviner Surface Temperature over mission timeline"
           >
+            <defs>
+              <linearGradient id="socAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#0284C7" stopOpacity="0.18" />
+                <stop offset="100%" stopColor="#0284C7" stopOpacity="0.01" />
+              </linearGradient>
+            </defs>
+
             {/* Gridlines */}
             {[0, 25, 50, 75, 100].map((pct) => {
               const y = padT + (1 - pct / 100) * innerH;
@@ -175,16 +188,16 @@ export const LaunchSlipMatrix: React.FC<LaunchSlipMatrixProps> = ({
                     x="4"
                     y={y + 3}
                     fill="#64748B"
-                    fontSize="9"
+                    fontSize="9.5"
                     fontFamily="JetBrains Mono, monospace"
                   >
                     {pct}%
                   </text>
                   <text
-                    x={chartW - 33}
+                    x={chartW - 34}
                     y={y + 3}
                     fill="#64748B"
-                    fontSize="9"
+                    fontSize="9.5"
                     fontFamily="JetBrains Mono, monospace"
                   >
                     {Math.round(20 + (pct / 100) * 380)}K
@@ -193,11 +206,14 @@ export const LaunchSlipMatrix: React.FC<LaunchSlipMatrixProps> = ({
               );
             })}
 
+            {/* Battery SoC Soft Area Fill */}
+            <polygon fill="url(#socAreaGrad)" points={socAreaPoints} />
+
             {/* Surface Temp Curve */}
             <polyline
               fill="none"
               stroke="#D97706"
-              strokeWidth="1.8"
+              strokeWidth="2"
               strokeOpacity="0.9"
               points={tempPoints}
             />
@@ -206,7 +222,7 @@ export const LaunchSlipMatrix: React.FC<LaunchSlipMatrixProps> = ({
             <polyline
               fill="none"
               stroke="#0284C7"
-              strokeWidth="2.2"
+              strokeWidth="2.4"
               points={socPoints}
             />
 
@@ -220,6 +236,8 @@ export const LaunchSlipMatrix: React.FC<LaunchSlipMatrixProps> = ({
               strokeWidth="1.2"
               strokeDasharray="3 2"
             />
+            <circle cx={cursorX} cy={activeSocY} r="3.5" fill="#0284C7" stroke="#FFFFFF" strokeWidth="1.5" />
+            <circle cx={cursorX} cy={activeTempY} r="3.5" fill="#D97706" stroke="#FFFFFF" strokeWidth="1.5" />
           </svg>
         </div>
       </div>

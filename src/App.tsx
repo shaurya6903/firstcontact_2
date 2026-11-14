@@ -157,7 +157,7 @@ export default function App() {
       id="top"
       data-state={summary.status}
       data-persona={persona}
-      className="min-h-screen bg-[#F4F7FB] text-[#0F172A] flex flex-col"
+      className="min-h-screen bg-[#F3F6FA] text-[#0F172A] flex flex-col"
     >
       <HeaderAdamBridge
         analysis={analysis}
@@ -177,89 +177,167 @@ export default function App() {
         onResetNominal={handleResetNominal}
       />
 
-      <main className="max-w-[1440px] w-full mx-auto px-4 lg:px-6 py-5 flex flex-col gap-5">
+      <main className="max-w-[1440px] w-full mx-auto px-4 lg:px-6 py-6 flex flex-col gap-6">
         {/* Primary KPI Telemetry Strip */}
         <section
           aria-label="Key Mission Survival Metrics"
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5"
         >
-          <div className="bg-white border border-[#D8E2F0] rounded p-3">
-            <div className="text-[11px] font-medium text-[#475569] mb-1">Solar Persistence</div>
-            <div className="text-xl font-mono font-bold tabular-nums text-[#D97706]">
-              {summary.pSunPct.toFixed(1)}
-              <span className="text-xs font-normal text-[#64748B] ml-1">%</span>
+          <div className="bg-white border border-[#DCE5F2] rounded-xl p-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col justify-between">
+            <div>
+              <div className="text-xs font-medium text-[#475569] mb-1">Solar Persistence</div>
+              <div className="text-2xl font-mono font-bold tabular-nums text-[#D97706] tracking-tight">
+                {summary.pSunPct.toFixed(1)}
+                <span className="text-xs font-medium text-[#64748B] ml-1">%</span>
+              </div>
             </div>
-            <div className="text-[10px] font-mono text-[#64748B] mt-0.5">
-              Max dark {summary.longestDarknessHrs}h
-            </div>
-          </div>
-
-          <div className="bg-white border border-[#D8E2F0] rounded p-3">
-            <div className="text-[11px] font-medium text-[#475569] mb-1">Earth DTE Link</div>
-            <div className="text-xl font-mono font-bold tabular-nums text-[#0284C7]">
-              {summary.pEarthPct.toFixed(1)}
-              <span className="text-xs font-normal text-[#64748B] ml-1">%</span>
-            </div>
-            <div className="text-[10px] font-mono text-[#64748B] mt-0.5">
-              Max gap {summary.longestCommsGapHrs}h
-            </div>
-          </div>
-
-          <div className="bg-white border border-[#D8E2F0] rounded p-3">
-            <div className="text-[11px] font-medium text-[#475569] mb-1">Simultaneous Sun+DTE</div>
-            <div className="text-xl font-mono font-bold tabular-nums text-[#4F46E5]">
-              {summary.pSimultaneousPct.toFixed(1)}
-              <span className="text-xs font-normal text-[#64748B] ml-1">%</span>
-            </div>
-            <div className="text-[10px] font-mono text-[#64748B] mt-0.5">
-              Active ops window
+            <div className="mt-2.5">
+              <div className="h-1.5 w-full bg-[#FEF3C7] rounded-full overflow-hidden mb-1.5">
+                <div
+                  className="h-full bg-[#D97706] rounded-full transition-all duration-300"
+                  style={{ width: `${Math.max(2, Math.min(100, summary.pSunPct))}%` }}
+                />
+              </div>
+              <div className="text-[11px] font-mono text-[#64748B]">
+                Max dark {summary.longestDarknessHrs}h
+              </div>
             </div>
           </div>
 
-          <div className="bg-white border border-[#D8E2F0] rounded p-3">
-            <div className="text-[11px] font-medium text-[#475569] mb-1">Min Battery SoC</div>
-            <div
-              className={`text-xl font-mono font-bold tabular-nums ${
-                summary.hoursToDepletion !== null
-                  ? 'text-[#E11D48]'
-                  : summary.minBatterySocPct < 35
-                    ? 'text-[#D97706]'
-                    : 'text-[#059669]'
-              }`}
-            >
-              {summary.minBatterySocPct.toFixed(1)}
-              <span className="text-xs font-normal text-[#64748B] ml-1">%</span>
+          <div className="bg-white border border-[#DCE5F2] rounded-xl p-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col justify-between">
+            <div>
+              <div className="text-xs font-medium text-[#475569] mb-1">Earth DTE Link</div>
+              <div className="text-2xl font-mono font-bold tabular-nums text-[#0284C7] tracking-tight">
+                {summary.pEarthPct.toFixed(1)}
+                <span className="text-xs font-medium text-[#64748B] ml-1">%</span>
+              </div>
             </div>
-            <div className="text-[10px] font-mono text-[#64748B] mt-0.5">
-              {summary.hoursToDepletion !== null
-                ? `Depleted at T+${summary.hoursToDepletion}h`
-                : 'Survives window'}
-            </div>
-          </div>
-
-          <div className="bg-white border border-[#D8E2F0] rounded p-3">
-            <div className="text-[11px] font-medium text-[#475569] mb-1">Local Footpad Slope</div>
-            <div
-              className={`text-xl font-mono font-bold tabular-nums ${
-                summary.slopeWithinLimit ? 'text-[#0F172A]' : 'text-[#E11D48]'
-              }`}
-            >
-              {selectedCell.slopeDeg.toFixed(1)}
-              <span className="text-xs font-normal text-[#64748B] ml-1">deg</span>
-            </div>
-            <div className="text-[10px] font-mono text-[#64748B] mt-0.5">
-              Limit ≤{activeSpacecraft.maxSlopeDeg.toFixed(0)}° ({activeSpacecraft.name})
+            <div className="mt-2.5">
+              <div className="h-1.5 w-full bg-[#E0F2FE] rounded-full overflow-hidden mb-1.5">
+                <div
+                  className="h-full bg-[#0284C7] rounded-full transition-all duration-300"
+                  style={{ width: `${Math.max(2, Math.min(100, summary.pEarthPct))}%` }}
+                />
+              </div>
+              <div className="text-[11px] font-mono text-[#64748B]">
+                Max gap {summary.longestCommsGapHrs}h
+              </div>
             </div>
           </div>
 
-          <div className="bg-white border border-[#D8E2F0] rounded p-3">
-            <div className="text-[11px] font-medium text-[#475569] mb-1">Diviner Temp Range</div>
-            <div className="text-xl font-mono font-bold tabular-nums text-[#0F172A]">
-              {summary.minSurfaceTempK.toFixed(0)}–{summary.maxSurfaceTempK.toFixed(0)}
-              <span className="text-xs font-normal text-[#64748B] ml-1">K</span>
+          <div className="bg-white border border-[#DCE5F2] rounded-xl p-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col justify-between">
+            <div>
+              <div className="text-xs font-medium text-[#475569] mb-1">Simultaneous Sun+DTE</div>
+              <div className="text-2xl font-mono font-bold tabular-nums text-[#4F46E5] tracking-tight">
+                {summary.pSimultaneousPct.toFixed(1)}
+                <span className="text-xs font-medium text-[#64748B] ml-1">%</span>
+              </div>
             </div>
-            <div className="text-[10px] font-mono text-[#64748B] mt-0.5">
-              Suitability {summary.weightedSuitabilityScore.toFixed(1)}
+            <div className="mt-2.5">
+              <div className="h-1.5 w-full bg-[#E0E7FF] rounded-full overflow-hidden mb-1.5">
+                <div
+                  className="h-full bg-[#4F46E5] rounded-full transition-all duration-300"
+                  style={{ width: `${Math.max(2, Math.min(100, summary.pSimultaneousPct))}%` }}
+                />
+              </div>
+              <div className="text-[11px] font-mono text-[#64748B]">
+                Active ops window
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white border border-[#DCE5F2] rounded-xl p-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col justify-between">
+            <div>
+              <div className="text-xs font-medium text-[#475569] mb-1">Min Battery SoC</div>
+              <div
+                className={`text-2xl font-mono font-bold tabular-nums tracking-tight ${
+                  summary.hoursToDepletion !== null
+                    ? 'text-[#E11D48]'
+                    : summary.minBatterySocPct < 35
+                      ? 'text-[#D97706]'
+                      : 'text-[#059669]'
+                }`}
+              >
+                {summary.minBatterySocPct.toFixed(1)}
+                <span className="text-xs font-medium text-[#64748B] ml-1">%</span>
+              </div>
+            </div>
+            <div className="mt-2.5">
+              <div
+                className={`h-1.5 w-full rounded-full overflow-hidden mb-1.5 ${
+                  summary.hoursToDepletion !== null
+                    ? 'bg-[#FFE4E6]'
+                    : summary.minBatterySocPct < 35
+                      ? 'bg-[#FEF3C7]'
+                      : 'bg-[#D1FAE5]'
+                }`}
+              >
+                <div
+                  className={`h-full rounded-full transition-all duration-300 ${
+                    summary.hoursToDepletion !== null
+                      ? 'bg-[#E11D48]'
+                      : summary.minBatterySocPct < 35
+                        ? 'bg-[#D97706]'
+                        : 'bg-[#059669]'
+                  }`}
+                  style={{ width: `${Math.max(2, Math.min(100, summary.minBatterySocPct))}%` }}
+                />
+              </div>
+              <div className="text-[11px] font-mono text-[#64748B]">
+                {summary.hoursToDepletion !== null
+                  ? `Depleted at T+${summary.hoursToDepletion}h`
+                  : 'Survives window'}
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white border border-[#DCE5F2] rounded-xl p-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col justify-between">
+            <div>
+              <div className="text-xs font-medium text-[#475569] mb-1">Local Footpad Slope</div>
+              <div
+                className={`text-2xl font-mono font-bold tabular-nums tracking-tight ${
+                  summary.slopeWithinLimit ? 'text-[#0F172A]' : 'text-[#E11D48]'
+                }`}
+              >
+                {selectedCell.slopeDeg.toFixed(1)}
+                <span className="text-xs font-medium text-[#64748B] ml-1">deg</span>
+              </div>
+            </div>
+            <div className="mt-2.5">
+              <div className="h-1.5 w-full bg-[#E2E8F0] rounded-full overflow-hidden mb-1.5">
+                <div
+                  className={`h-full rounded-full transition-all duration-300 ${
+                    summary.slopeWithinLimit ? 'bg-[#0F172A]' : 'bg-[#E11D48]'
+                  }`}
+                  style={{
+                    width: `${Math.min(100, (selectedCell.slopeDeg / Math.max(1, activeSpacecraft.maxSlopeDeg * 1.5)) * 100)}%`,
+                  }}
+                />
+              </div>
+              <div className="text-[11px] font-mono text-[#64748B]">
+                Limit ≤{activeSpacecraft.maxSlopeDeg.toFixed(0)}° ({activeSpacecraft.name})
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white border border-[#DCE5F2] rounded-xl p-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col justify-between">
+            <div>
+              <div className="text-xs font-medium text-[#475569] mb-1">Diviner Temp Range</div>
+              <div className="text-2xl font-mono font-bold tabular-nums text-[#0F172A] tracking-tight">
+                {summary.minSurfaceTempK.toFixed(0)}–{summary.maxSurfaceTempK.toFixed(0)}
+                <span className="text-xs font-medium text-[#64748B] ml-1">K</span>
+              </div>
+            </div>
+            <div className="mt-2.5">
+              <div className="h-1.5 w-full bg-[#E2E8F0] rounded-full overflow-hidden mb-1.5">
+                <div
+                  className="h-full bg-[#0284C7] rounded-full transition-all duration-300"
+                  style={{ width: `${Math.max(4, Math.min(100, summary.weightedSuitabilityScore))}%` }}
+                />
+              </div>
+              <div className="text-[11px] font-mono text-[#64748B]">
+                Suitability {summary.weightedSuitabilityScore.toFixed(1)}
+              </div>
             </div>
           </div>
         </section>

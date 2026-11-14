@@ -46,9 +46,9 @@ export const DispersionGrid500m: React.FC<DispersionGrid500mProps> = ({
   return (
     <section
       aria-label="500 Meter Landing Dispersion Safety Grid"
-      className="bg-white border border-[#D8E2F0] rounded p-4 flex flex-col"
+      className="bg-white border border-[#DCE5F2] rounded-xl shadow-[0_1px_3px_rgba(15,23,42,0.04)] p-5 flex flex-col justify-between"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
         <div>
           <h2 className="text-sm font-semibold text-[#0F172A]">
             500m Landing Dispersion Safety Grid
@@ -65,7 +65,7 @@ export const DispersionGrid500m: React.FC<DispersionGrid500mProps> = ({
       </div>
 
       {/* 5x5 Interactive Matrix */}
-      <div className="grid grid-cols-5 gap-1.5" role="grid" aria-label="25 landing dispersion cells">
+      <div className="grid grid-cols-5 gap-2" role="grid" aria-label="25 landing dispersion cells">
         {orderedRows.map((row) =>
           [0, 1, 2, 3, 4].map((col) => {
             const cell = cells[row * 5 + col];
@@ -82,16 +82,16 @@ export const DispersionGrid500m: React.FC<DispersionGrid500mProps> = ({
                 onClick={() => onSelectCell(cell.index)}
                 aria-pressed={isSelected}
                 aria-label={`Offset ${cell.dxM}m East, ${cell.dyM}m North: ${cell.status}, slope ${cell.slopeDeg} degrees, sun ${cell.pSunPct}%`}
-                className={`p-2 rounded border text-left transition-colors focus-visible:outline-2 focus-visible:outline-[#0284C7] ${
+                className={`p-2 rounded-lg border text-left transition-all focus-visible:outline-2 focus-visible:outline-[#0284C7] ${
                   style.bg
                 } ${
                   isSelected
-                    ? 'border-[#2563EB] ring-2 ring-[#2563EB]/70'
+                    ? 'border-[#2563EB] ring-2 ring-[#2563EB]/75 shadow-sm'
                     : style.border
                 }`}
               >
                 <div className="flex items-center justify-between gap-1 text-[10px] font-mono tabular-nums mb-1">
-                  <span className="text-[#475569]">
+                  <span className="text-[#475569] font-medium">
                     {isCenter ? 'TARGET' : `${cell.dxM},${cell.dyM}`}
                   </span>
                   <span className={`font-semibold ${style.text}`}>{style.tag}</span>

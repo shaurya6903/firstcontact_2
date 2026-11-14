@@ -31,7 +31,7 @@ export const ComparisonWorkspace: React.FC<ComparisonWorkspaceProps> = ({
       <section
         id="pareto-ranking"
         aria-label="Autonomous Goldilocks Pareto Multi-Site Comparison"
-        className="bg-white border border-[#D8E2F0] rounded p-4"
+        className="bg-white border border-[#DCE5F2] rounded-xl shadow-[0_1px_3px_rgba(15,23,42,0.04)] p-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
@@ -45,7 +45,7 @@ export const ComparisonWorkspace: React.FC<ComparisonWorkspaceProps> = ({
           <button
             type="button"
             onClick={onExportCsv}
-            className="h-9 px-3.5 flex items-center gap-2 bg-[#EBF3FF] border border-[#93C5FD] hover:bg-[#DBEAFE] text-xs font-semibold text-[#1D4ED8] rounded transition-colors whitespace-nowrap shrink-0"
+            className="h-9 px-3.5 flex items-center gap-2 bg-[#EBF3FF] border border-[#93C5FD] hover:bg-[#DBEAFE] text-xs font-semibold text-[#1D4ED8] rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
             <Download className="w-3.5 h-3.5 text-[#2563EB]" />
             <span>Export CSV Telemetry</span>
@@ -53,7 +53,7 @@ export const ComparisonWorkspace: React.FC<ComparisonWorkspaceProps> = ({
         </div>
 
         {/* Trade-Study Weight Sliders */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 p-3 bg-[#F8FAFC] border border-[#E2E8F0] rounded">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 p-3.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg">
           <div>
             <div className="flex justify-between text-xs mb-1">
               <label htmlFor="weight-sun" className="text-[#334155] font-medium">
@@ -128,19 +128,19 @@ export const ComparisonWorkspace: React.FC<ComparisonWorkspaceProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-[#D8E2F0] text-[#475569] font-mono">
-                <th className="py-2 pr-3 font-semibold">Site ID</th>
-                <th className="py-2 px-3 font-semibold">Region Name</th>
-                <th className="py-2 px-3 font-semibold text-right">Sun %</th>
-                <th className="py-2 px-3 font-semibold text-right">DTE %</th>
-                <th className="py-2 px-3 font-semibold text-right">Slope</th>
-                <th className="py-2 px-3 font-semibold text-right">PSR Ice</th>
-                <th className="py-2 px-3 font-semibold text-right">Max Dark</th>
-                <th className="py-2 px-3 font-semibold text-right">Score</th>
-                <th className="py-2 pl-3 font-semibold text-right">Frontier</th>
+              <tr className="border-b border-[#DCE5F2] text-[#475569] font-mono">
+                <th className="py-2.5 pr-3 font-semibold">Site ID</th>
+                <th className="py-2.5 px-3 font-semibold">Region Name</th>
+                <th className="py-2.5 px-3 font-semibold text-right">Sun %</th>
+                <th className="py-2.5 px-3 font-semibold text-right">DTE %</th>
+                <th className="py-2.5 px-3 font-semibold text-right">Slope</th>
+                <th className="py-2.5 px-3 font-semibold text-right">PSR Ice</th>
+                <th className="py-2.5 px-3 font-semibold text-right">Max Dark</th>
+                <th className="py-2.5 px-3 font-semibold text-right">Score</th>
+                <th className="py-2.5 pl-3 font-semibold text-right">Frontier</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0] font-mono tabular-nums">
+            <tbody className="divide-y divide-[#E8EEF6] font-mono tabular-nums">
               {rankings.map((r) => {
                 const isActive = r.siteId === activeSiteId;
                 return (
@@ -184,7 +184,15 @@ export const ComparisonWorkspace: React.FC<ComparisonWorkspaceProps> = ({
                       {r.longestDarknessHrs}h
                     </td>
                     <td className="py-2.5 px-3 text-right font-semibold text-[#0F172A]">
-                      {r.compositeScore.toFixed(1)}
+                      <div className="inline-flex items-center justify-end gap-2">
+                        <span className="w-12 h-1.5 bg-[#E2E8F0] rounded-full overflow-hidden hidden sm:inline-block">
+                          <span
+                            className="block h-full bg-[#2563EB] rounded-full"
+                            style={{ width: `${Math.max(4, Math.min(100, r.compositeScore))}%` }}
+                          />
+                        </span>
+                        <span>{r.compositeScore.toFixed(1)}</span>
+                      </div>
                     </td>
                     <td className="py-2.5 pl-3 text-right">
                       {r.paretoOptimal ? (
@@ -207,7 +215,7 @@ export const ComparisonWorkspace: React.FC<ComparisonWorkspaceProps> = ({
       <section
         id="provenance"
         aria-label="NASA Data Provenance and Scientific Methodology"
-        className="bg-white border border-[#D8E2F0] rounded p-4"
+        className="bg-white border border-[#DCE5F2] rounded-xl shadow-[0_1px_3px_rgba(15,23,42,0.04)] p-5"
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs text-[#475569]">
           <div>

@@ -18,9 +18,9 @@ export const HardwareProfileSelector: React.FC<HardwareProfileSelectorProps> = (
   return (
     <section
       aria-label="Spacecraft Hardware Profiles and Survival Constraints"
-      className="bg-white border border-[#D8E2F0] rounded p-4"
+      className="bg-white border border-[#DCE5F2] rounded-xl shadow-[0_1px_3px_rgba(15,23,42,0.04)] p-5"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
           <h2 className="text-sm font-semibold text-[#0F172A]">
             CLPS Spacecraft Profiles & Hardware Envelope
@@ -30,11 +30,11 @@ export const HardwareProfileSelector: React.FC<HardwareProfileSelectorProps> = (
           </p>
         </div>
         <div className="flex items-center gap-2 text-xs">
-          <span className="text-[#475569]">Window:</span>
+          <span className="text-[#475569] font-medium">Window:</span>
           <div
             role="group"
             aria-label="Mission duration days"
-            className="inline-flex p-0.5 bg-[#F1F5F9] border border-[#CBD5E1] rounded"
+            className="inline-flex p-0.5 bg-[#F1F5F9] border border-[#CBD5E1] rounded-lg"
           >
             {[7, 10, 14].map((days) => (
               <button
@@ -42,7 +42,7 @@ export const HardwareProfileSelector: React.FC<HardwareProfileSelectorProps> = (
                 type="button"
                 onClick={() => onUpdateConstraints({ missionDurationDays: days })}
                 aria-pressed={constraints.missionDurationDays === days}
-                className={`px-2.5 py-1 text-xs font-mono tabular-nums rounded-sm transition-colors whitespace-nowrap shrink-0 ${
+                className={`px-3 py-1 text-xs font-mono tabular-nums rounded-md transition-colors whitespace-nowrap shrink-0 ${
                   constraints.missionDurationDays === days
                     ? 'bg-white text-[#0284C7] font-semibold shadow-xs'
                     : 'text-[#475569] hover:text-[#0F172A]'
@@ -56,7 +56,7 @@ export const HardwareProfileSelector: React.FC<HardwareProfileSelectorProps> = (
       </div>
 
       {/* 4 Spacecraft Hardware Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 mb-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 mb-5">
         {SPACECRAFT_PROFILES.map((sc) => {
           const isSelected = sc.id === selectedSpacecraftId;
           return (
@@ -65,10 +65,10 @@ export const HardwareProfileSelector: React.FC<HardwareProfileSelectorProps> = (
               type="button"
               onClick={() => onSelectSpacecraft(sc.id)}
               aria-pressed={isSelected}
-              className={`text-left p-3 rounded border transition-colors focus-visible:outline-2 focus-visible:outline-[#0284C7] ${
+              className={`text-left p-3.5 rounded-lg border transition-all focus-visible:outline-2 focus-visible:outline-[#0284C7] ${
                 isSelected
-                  ? 'bg-[#EBF3FF] border-[#2563EB]'
-                  : 'bg-[#F8FAFC] border-[#D8E2F0] hover:border-[#94A3B8]'
+                  ? 'bg-[#EBF3FF] border-[#2563EB] shadow-xs'
+                  : 'bg-[#F8FAFC] border-[#DCE5F2] hover:border-[#94A3B8] hover:bg-white'
               }`}
             >
               <div className="flex items-baseline justify-between gap-2 mb-1">
@@ -79,7 +79,7 @@ export const HardwareProfileSelector: React.FC<HardwareProfileSelectorProps> = (
                   {sc.missionLabel}
                 </span>
               </div>
-              <p className="text-[11px] text-[#64748B] mb-2">{sc.contractor}</p>
+              <p className="text-[11px] text-[#64748B] mb-2.5">{sc.contractor}</p>
               <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] font-mono tabular-nums text-[#334155]">
                 <span>Mast {sc.defaultMastM.toFixed(1)} m</span>
                 <span>Bat {sc.batteryCapacityKwh.toFixed(1)} kWh</span>
@@ -92,7 +92,7 @@ export const HardwareProfileSelector: React.FC<HardwareProfileSelectorProps> = (
       </div>
 
       {/* Interactive Physics & Solver Sliders */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3 border-t border-[#E2E8F0]">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4 border-t border-[#E8EEF6]">
         <div>
           <div className="flex items-center justify-between text-xs mb-1.5">
             <label htmlFor="mast-height-slider" className="text-[#334155] font-medium">
